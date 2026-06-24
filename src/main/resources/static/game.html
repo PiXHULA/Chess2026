@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess 2026</title>
+    <link rel="stylesheet" href="/css/chess.css">
+</head>
+<body class="game-body">
+
+<!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+<header class="game-header">
+    <a href="/" class="header-logo">♟ Chess 2026</a>
+    <div id="header-status" class="header-status">Loading…</div>
+</header>
+
+<!-- ══════════════════════════════ MAIN LAYOUT ══════════════════════════ -->
+<main class="game-layout">
+
+    <!-- ── Board column ── -->
+    <section class="board-column">
+
+        <!-- Black player nameplate (top of board) -->
+        <div class="nameplate black-nameplate">
+            <span class="nameplate-icon black-icon">♛</span>
+            <span id="black-name" class="nameplate-text">Black</span>
+            <span id="black-turn-dot" class="turn-dot hidden">●</span>
+        </div>
+
+        <!-- Board + labels -->
+        <div class="board-outer">
+            <div class="board-row">
+                <div id="rank-labels" class="rank-labels"></div>
+                <div id="chess-board" class="chess-board"></div>
+            </div>
+            <div id="file-labels" class="file-labels"></div>
+        </div>
+
+        <!-- White player nameplate (bottom of board) -->
+        <div class="nameplate white-nameplate">
+            <span class="nameplate-icon white-icon">♕</span>
+            <span id="white-name" class="nameplate-text">White</span>
+            <span id="white-turn-dot" class="turn-dot hidden">●</span>
+        </div>
+
+    </section>
+
+    <!-- ── Side panel ── -->
+    <aside class="side-panel">
+
+        <div class="panel-section">
+            <h3 class="panel-heading">Move History</h3>
+            <div id="move-list" class="move-list">
+                <div class="no-moves">No moves yet</div>
+            </div>
+        </div>
+
+        <!-- Back / Forward navigation -->
+        <div class="nav-row">
+            <button id="btn-back"    class="nav-btn" onclick="goBack()"    title="Previous move (←)">◀</button>
+            <span   id="move-pos"    class="move-pos">0 / 0</span>
+            <button id="btn-forward" class="nav-btn" onclick="goForward()" title="Next move (→)">▶</button>
+        </div>
+
+        <!-- History mode banner -->
+        <div id="history-banner" class="history-banner hidden">
+            <span>Viewing history</span>
+            <button class="btn-small" onclick="returnToLatest()">⏭ Latest</button>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <button id="btn-resign" class="btn-danger" onclick="resignGame()">Resign</button>
+
+    </aside>
+
+</main>
+
+<!-- ══════════════════════════════ PROMOTION MODAL ══════════════════════ -->
+<div id="promotion-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <h3 class="modal-title">Choose Promotion Piece</h3>
+        <div class="promo-choices">
+            <button class="promo-btn" onclick="selectPromotion('QUEEN')">
+                <span class="promo-icon" id="promo-QUEEN"></span>
+                <span class="promo-label">Queen</span>
+            </button>
+            <button class="promo-btn" onclick="selectPromotion('ROOK')">
+                <span class="promo-icon" id="promo-ROOK"></span>
+                <span class="promo-label">Rook</span>
+            </button>
+            <button class="promo-btn" onclick="selectPromotion('BISHOP')">
+                <span class="promo-icon" id="promo-BISHOP"></span>
+                <span class="promo-label">Bishop</span>
+            </button>
+            <button class="promo-btn" onclick="selectPromotion('KNIGHT')">
+                <span class="promo-icon" id="promo-KNIGHT"></span>
+                <span class="promo-label">Knight</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════ GAME OVER MODAL ══════════════════════ -->
+<div id="gameover-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <div id="gameover-icon"  class="gameover-icon"></div>
+        <h2 id="gameover-title"  class="gameover-title">Game Over</h2>
+        <p  id="gameover-msg"    class="gameover-msg"></p>
+        <div class="modal-actions">
+            <button class="btn-primary" onclick="window.location.href='/'">New Game</button>
+            <button class="btn-secondary" onclick="closeGameOver()">View Board</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════ TOAST ════════════════════════════════ -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/game.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+services:
+  mongodb:
+    image: 'mongo:latest'
+    container_name: chess2026-mongodb
+    environment:
+      - 'MONGO_INITDB_DATABASE=chess2026'
+      - 'MONGO_INITDB_ROOT_PASSWORD=secret'
+      - 'MONGO_INITDB_ROOT_USERNAME=root'
+    ports:
+      - '27017:27017'
+    volumes:
+      - chess2026-mongo-data:/data/db
+
+volumes:
+  chess2026-mongo-data:

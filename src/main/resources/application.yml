@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: Chess2026
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: chess2026
+      username: root
+      password: secret
+      authentication-database: admin
+logging:
+  level:
+    se.joakimonnhage.chess2026: DEBUG

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess 2026</title>
+    <link rel="stylesheet" href="/css/chess.css">
+</head>
+<body class="home-body">
+
+<div class="home-container">
+
+    <!-- ── Welcome screen ── -->
+    <div id="welcome-screen" class="home-card screen">
+        <div class="home-logo">♛</div>
+        <h1 class="home-title">Chess 2026</h1>
+        <p class="home-subtitle">A classic game, modernised</p>
+        <button class="btn-primary btn-large" onclick="showNewGameForm()">New Game</button>
+    </div>
+
+    <!-- ── New-game form ── -->
+    <div id="new-game-screen" class="home-card screen hidden">
+        <h2 class="form-heading">New Game</h2>
+
+        <!-- Black player row (appears at top of board) -->
+        <div class="player-input-row">
+            <span class="player-badge black-badge">♛</span>
+            <div class="input-group">
+                <label for="black-player-name">Black Player</label>
+                <input id="black-player-name" type="text" placeholder="Black player name" value="Black" maxlength="30">
+            </div>
+        </div>
+
+        <div class="vs-divider">VS</div>
+
+        <!-- White player row (appears at bottom of board) -->
+        <div class="player-input-row">
+            <span class="player-badge white-badge">♕</span>
+            <div class="input-group">
+                <label for="white-player-name">White Player</label>
+                <input id="white-player-name" type="text" placeholder="White player name" value="White" maxlength="30">
+            </div>
+        </div>
+
+        <div id="form-error" class="error-msg" style="display:none"></div>
+
+        <div class="form-actions">
+            <button class="btn-secondary" onclick="showWelcome()">← Back</button>
+            <button id="start-btn" class="btn-primary" onclick="startGame()">Start Game →</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function showNewGameForm() {
+        document.getElementById('welcome-screen').classList.add('hidden');
+        document.getElementById('new-game-screen').classList.remove('hidden');
+        document.getElementById('white-player-name').focus();
+    }
+
+    function showWelcome() {
+        document.getElementById('new-game-screen').classList.add('hidden');
+        document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+    async function startGame() {
+        const white = document.getElementById('white-player-name').value.trim() || 'White';
+        const black = document.getElementById('black-player-name').value.trim() || 'Black';
+
+        const startBtn = document.getElementById('start-btn');
+        startBtn.disabled = true;
+        startBtn.textContent = 'Creating…';
+
+        try {
+            const resp = await fetch('/api/games', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ whitePlayer: white, blackPlayer: black })
+            });
+
+            if (!resp.ok) throw new Error('Server returned ' + resp.status);
+
+            const game = await resp.json();
+            window.location.href = '/game.html?gameId=' + game.id;
+        } catch (err) {
+            const errEl = document.getElementById('form-error');
+            errEl.textContent = 'Could not create game: ' + err.message;
+            errEl.style.display = 'block';
+            startBtn.disabled = false;
+            startBtn.textContent = 'Start Game →';
+        }
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !document.getElementById('new-game-screen').classList.contains('hidden')) {
+            startGame();
+        }
+        if (e.key === 'Escape' && !document.getElementById('new-game-screen').classList.contains('hidden')) {
+            showWelcome();
+        }
+    });
+</script>
+</body>
+</html>
+
